@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";import { prisma } from "@/lib/prisma";import { isAdmin } from "@/lib/auth";
+export async function GET(){return NextResponse.json(await prisma.product.findMany({where:{status:"PUBLISHED"},include:{category:true}}))}
+export async function POST(req:Request){if(!(await isAdmin()))return NextResponse.json({error:"Unauthorized"},{status:401});const d=await req.json();return NextResponse.json(await prisma.product.create({data:{name:d.name,slug:d.slug,sku:d.sku,categoryId:d.categoryId,basePrice:d.basePrice,stockQuantity:d.stockQuantity||0,attributes:d.attributes||{},status:d.status||"DRAFT"}}))}
