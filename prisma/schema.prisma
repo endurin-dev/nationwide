@@ -73,6 +73,8 @@ model Product {
   isDeal          Boolean @default(false)
   isNewArrival    Boolean @default(false)
   stockQuantity   Int @default(0)
+  weightGrams     Int @default(1000)
+  allowedPaymentMethods String[] @default(["COD", "BANK_TRANSFER"])
   imageUrl        String?
   images          ProductImage[]
   seoTitle        String?
@@ -83,6 +85,18 @@ model Product {
 
   @@index([isDeal, status])
   @@index([isNewArrival, status])
+}
+
+model DeliveryRate {
+  id              String   @id @default(cuid())
+  province        String
+  minWeightGrams  Int
+  maxWeightGrams  Int?
+  amount          Decimal  @db.Decimal(12, 2)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([province, minWeightGrams])
 }
 
 model ProductImage {

@@ -1,0 +1,33 @@
+.section { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0; color: #102b4c; scroll-margin-top: 24px; }
+.section a { text-decoration: none; }
+.section a:focus-visible { outline: 3px solid #2478cf; outline-offset: 3px; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.heading span { color: #2166bb; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.heading h2 { margin: 5px 0 0; color: #102b4c; font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -.04em; }
+.heading p { margin: 0 0 3px; color: #718198; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; display: flex; min-width: 0; min-height: 178px; flex-direction: column; align-items: center; gap: 12px; padding: 15px; border: 1px solid #e6ebf1; border-radius: 16px; background: #fff; color: #173a5d; font-size: 13px; font-weight: 600; text-align: center; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.card:hover { transform: translateY(-3px); border-color: #b6cde5; box-shadow: 0 12px 26px #173a5d12; }
+.picture { display: grid; width: 100%; height: 112px; place-items: center; overflow: hidden; border-radius: 11px; background: linear-gradient(145deg, #f7f9fc, #edf3fa); color: #4a78a6; }
+.picture img { width: 100%; height: 100%; padding: 9px; object-fit: contain; }
+.cardLabel { max-width: 100%; overflow-wrap: anywhere; line-height: 1.35; }
+.cardArrow { position: absolute; top: 10px; right: 10px; color: #6f8eae; opacity: 0; transition: opacity .2s, transform .2s; }
+.card:hover .cardArrow { transform: translate(2px, -2px); opacity: 1; }
+.empty { padding: 26px; border: 1px dashed #cbd6e4; border-radius: 14px; background: #fff; color: #718198; text-align: center; }
+
+@media (max-width: 900px) {
+  .section { padding: 34px 0; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .card { min-height: 164px; }
+  .picture { height: 98px; }
+}
+
+@media (max-width: 600px) {
+  .section { width: min(100% - 28px, 1240px); padding: 28px 0; }
+  .heading { align-items: start; margin-bottom: 14px; }
+  .heading p { max-width: 110px; padding-top: 4px; font-size: 11px; text-align: right; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { min-height: 142px; gap: 9px; padding: 10px; border-radius: 13px; font-size: 12px; }
+  .picture { height: 82px; border-radius: 9px; }
+  .cardArrow { display: none; }
+}

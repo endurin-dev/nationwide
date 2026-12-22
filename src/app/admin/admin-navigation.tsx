@@ -12,6 +12,7 @@ import {
   LogOut,
   SlidersHorizontal,
   Tags,
+  Truck,
   UsersRound,
 } from "lucide-react";
 
@@ -26,6 +27,7 @@ const groups = [
       { name: "Products", url: "/admin/products", icon: Boxes },
       { name: "Categories", url: "/admin/categories", icon: Tags },
       { name: "Attributes", url: "/admin/attributes", icon: SlidersHorizontal },
+      { name: "Delivery rates", url: "/admin/shipping", icon: Truck },
     ],
   },
   {

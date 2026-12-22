@@ -59,6 +59,8 @@ Change these before using the app beyond local development.
 - Uploaded product and category images, normalized to square WebP; uploaded banners are optimized to a wide WebP format
 - Product images support adjustable priority
 - Browser cart and server-priced checkout
+- Product-level shipping weights and allowed payment methods, enforced against the full cart at checkout
+- Admin-managed delivery rates by province and non-overlapping weight bands
 - Customer and address records
 - Order management and status changes
 - Stock decrement in a database transaction
@@ -68,8 +70,8 @@ Change these before using the app beyond local development.
 
 ## Important implementation notes / current boundaries
 This is a complete runnable foundation/MVP, not a fully audited Shopify replacement. The supplied blueprint also describes features that need additional implementation and external merchant credentials:
-- PayHere / OnePay live card, LankaQR and JustPay integrations are **not enabled**. Checkout currently supports COD and manual bank-transfer order recording only. Do not represent a bank-transfer order as paid until manually verified.
-- Customer registration/login, customer order history, password reset, reviews, wishlists, coupons, shipping-rate integrations, email/WhatsApp notifications, bulk imports, analytics, rich text blocks, product variants, barcode workflows and returns are not implemented in this starter.
+- PayHere / OnePay live card, LankaQR, JustPay, Koko and mobile-wallet integrations are **not enabled**. Checkout currently supports COD and manual bank-transfer order recording only. Product payment restrictions apply to these supported methods. Do not represent a bank-transfer order as paid until manually verified.
+- Customer registration/login, customer order history, password reset, reviews, wishlists, coupons, courier integrations, email/WhatsApp notifications, bulk imports, analytics, rich text blocks, product variants, barcode workflows and returns are not implemented in this starter.
 - Product attributes are stored as JSON and entered in the admin JSON field. Attribute definitions are stored centrally and shown in the product editor as a reference list; automatic dynamic field rendering, inherited attributes and category-driven filters are next development tasks.
 - Uploaded images are stored under `public/uploads`; include this folder in deployment backups and use persistent storage when deploying to ephemeral hosts.
 - Add rate limiting, CSRF review, audit logs, automated backups, monitoring, privacy/legal pages and security testing before production.

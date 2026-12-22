@@ -1,0 +1,61 @@
+.newsletter { width: min(1240px, calc(100% - 48px)); margin: 24px auto 0; padding: 0 0 24px; }
+.banner { position: relative; display: grid; grid-template-columns: 54px minmax(220px, 1fr) minmax(320px, .9fr); align-items: center; gap: 18px; padding: 24px 28px; overflow: hidden; border-radius: 18px; background: linear-gradient(110deg, #0b2b50, #174a7a); color: #fff; }
+.banner::after { position: absolute; top: -120px; right: 8%; width: 270px; height: 270px; border: 1px solid #ffffff1a; border-radius: 50%; content: ""; pointer-events: none; }
+.badge { position: relative; z-index: 1; display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid #ffffff30; border-radius: 15px; background: #ffffff12; color: #cfe5fb; }
+.banner h2 { margin: 0; color: #fff; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.banner p { margin: 5px 0 0; color: #d7e4f2; font-size: 12px; line-height: 1.5; }
+.banner form { position: relative; z-index: 1; display: flex; min-width: 0; padding: 4px; border: 1px solid #ffffff2a; border-radius: 11px; background: #fff; }
+.banner input { width: auto; min-width: 0; height: 42px; flex: 1; padding: 0 12px; border: 0; outline: 0; background: transparent; color: #173a5d; font: inherit; font-size: 12px; }
+.banner input:focus { outline: 0; box-shadow: none; }
+.banner button { flex: 0 0 auto; padding: 0 16px; border-radius: 8px; background: #135fae; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.banner button:hover { background: #0b4d91; }
+.banner small { position: absolute; top: calc(100% + 6px); left: 2px; color: #fff; font-size: 10px; }
+.plane { display: none; }
+
+.footer { background: #0b2b50; color: #e8f0f9; }
+.grid, .bottom { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+.grid { display: grid; grid-template-columns: minmax(210px, 1.35fr) minmax(120px, .8fr) minmax(130px, .9fr) minmax(190px, 1.15fr) minmax(130px, .8fr); gap: 26px; padding-top: 34px; padding-bottom: 30px; }
+.footer a { color: inherit; text-decoration: none; }
+.footer a:hover { color: #a9d2f6; }
+.footer a:focus-visible, .footer button:focus-visible, .banner button:focus-visible, .banner input:focus-visible { outline: 3px solid #8cc2f1; outline-offset: 3px; }
+.brand img { display: block; width: 190px; max-width: 100%; padding: 5px; border-radius: 8px; background: #fff; }
+.brand p { max-width: 270px; margin: 13px 0; color: #c9d8e8; font-size: 12px; line-height: 1.7; }
+.socials { display: flex; gap: 9px; }
+.socials a { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #ffffff3d; border-radius: 50%; color: #e8f0f9; transition: background .2s, border-color .2s; }
+.socials a:hover { border-color: #ffffff7a; background: #ffffff12; }
+.column { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; font-style: normal; }
+.column h3 { margin: 2px 0 5px; color: #fff; font-size: 13px; font-weight: 600; }
+.touch { gap: 12px; }
+.touch > a, .touch > span { display: flex; align-items: center; gap: 9px; }
+.touch > span > span { line-height: 1.6; }
+.touch i { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border: 1px solid #ffffff3d; border-radius: 50%; }
+.promise { align-self: center; margin: 0; color: #d7e4f2; font-size: 14px; font-weight: 500; line-height: 1.6; text-align: center; }
+.promise b { color: #fff; font-weight: 700; }
+.bottom { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ffffff24; color: #c9d8e8; font-size: 11px; }
+.bottom div { display: flex; align-items: center; gap: 12px; }
+.bottom button { display: grid; width: 36px; height: 36px; place-items: center; margin-left: 4px; border: 1px solid #ffffff3d; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.bottom button:hover { background: #ffffff12; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 34px; }
+  .brand, .promise { grid-column: 1 / -1; }
+  .promise { justify-self: start; text-align: left; }
+  .banner { grid-template-columns: 50px minmax(0, 1fr); }
+  .banner form { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .newsletter, .grid, .bottom { width: min(100% - 28px, 1240px); }
+  .newsletter { margin-top: 12px; padding-bottom: 18px; }
+  .banner { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 18px 15px; border-radius: 15px; }
+  .badge { width: 40px; height: 40px; border-radius: 12px; }
+  .banner h2 { font-size: 15px; }
+  .banner p { font-size: 11px; }
+  .banner button { padding: 0 11px; font-size: 11px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; padding-top: 26px; }
+  .brand, .touch, .promise { grid-column: 1 / -1; }
+  .touch { padding: 18px 0 0; border-top: 1px solid #ffffff24; }
+  .bottom { min-height: 70px; flex-direction: column; align-items: flex-start; padding-top: 13px; padding-bottom: 13px; }
+  .bottom div { width: 100%; flex-wrap: wrap; gap: 8px; }
+  .bottom button { margin-left: auto; }
+}

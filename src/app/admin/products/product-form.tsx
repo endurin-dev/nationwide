@@ -30,6 +30,7 @@ export function ProductForm({
         <div className="field"><label htmlFor="product-price">Base price (LKR)</label><input id="product-price" name="basePrice" type="number" min="0" step=".01" required defaultValue={product?.basePrice.toString()} /></div>
         <div className="field"><label htmlFor="product-sale-price">Sale price (optional)</label><input id="product-sale-price" name="salePrice" type="number" min="0" step=".01" defaultValue={product?.salePrice?.toString()} /></div>
         <div className="field"><label htmlFor="product-stock">Stock quantity</label><input id="product-stock" name="stockQuantity" type="number" min="0" defaultValue={product?.stockQuantity ?? 0} /></div>
+        <div className="field"><label htmlFor="product-weight">Shipping weight (grams)</label><input id="product-weight" name="weightGrams" type="number" min="1" step="1" required defaultValue={product?.weightGrams ?? 1000} /></div>
         <ImagePicker existingImages={product ? [
           ...[...product.images].sort((a, b) => a.priority - b.priority).map(image => ({ id: image.id, url: image.url })),
           ...(product.imageUrl && !product.images.some(image => image.url === product.imageUrl)
@@ -55,6 +56,12 @@ export function ProductForm({
           <label><input type="checkbox" name="isNewArrival" defaultChecked={product?.isNewArrival} /> Mark as New Arrival</label>
           <small className="muted">Deal and New Arrival products also appear in their matching storefront sections.</small>
         </div>
+        <fieldset className="product-payment-options">
+          <legend>Payment methods allowed for this item</legend>
+          <label><input type="checkbox" name="allowedPaymentMethods" value="COD" defaultChecked={product?.allowedPaymentMethods.includes("COD") ?? true} /> Cash on delivery</label>
+          <label><input type="checkbox" name="allowedPaymentMethods" value="BANK_TRANSFER" defaultChecked={product?.allowedPaymentMethods.includes("BANK_TRANSFER") ?? true} /> Bank transfer (manual confirmation)</label>
+          <small className="muted">Only payment methods enabled for every item in the cart will be offered at checkout.</small>
+        </fieldset>
         <div><button type="submit">{product ? "Save product" : "Create product"}</button></div>
       </form>
     </div>

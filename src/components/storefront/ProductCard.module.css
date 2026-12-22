@@ -1,0 +1,25 @@
+.card { position: relative; display: flex; min-width: 0; height: 100%; flex-direction: column; justify-content: space-between; padding: 11px; border: 1px solid #e6ebf1; border-radius: 15px; background: #fff; color: #102b4c; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); border-color: #c3d5e7; box-shadow: 0 12px 26px #173a5d12; }
+.link { display: block; min-width: 0; color: inherit; text-decoration: none; }
+.image { display: grid; aspect-ratio: 1; place-items: center; overflow: hidden; margin-bottom: 11px; border-radius: 11px; background: #f5f7fa; color: #8ca0b5; }
+.image img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
+.card:hover .image img { transform: scale(1.035); }
+.badge { position: absolute; top: 18px; left: 18px; padding: 5px 9px; border-radius: 99px; background: #2369b4; color: #fff; font-size: 10px; font-weight: 600; }
+.sale { background: #c24153; }
+.link h3 { display: -webkit-box; min-height: 2.7em; margin: 0 0 9px; overflow: hidden; color: #173a5d; font-size: 13px; font-weight: 600; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.price b { color: #153f6c; font-size: 14px; font-weight: 700; }
+.price del { color: #8997a8; font-size: 11px; }
+.button { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 8px; border: 0; border-radius: 9px; background: #0d5fbd; color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .2s; }
+.button:hover { background: #084b97; }
+.button:disabled { background: #aab6c4; cursor: not-allowed; }
+.link:focus-visible, .button:focus-visible { outline: 3px solid #2478cf; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .card { padding: 8px; border-radius: 12px; }
+  .image { margin-bottom: 8px; border-radius: 9px; }
+  .badge { top: 13px; left: 13px; padding: 4px 7px; font-size: 9px; }
+  .link h3 { min-height: 2.6em; font-size: 12px; }
+  .price b { font-size: 13px; }
+  .button { min-height: 36px; font-size: 10px; }
+}

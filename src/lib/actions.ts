@@ -8,6 +8,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { unlink } from "node:fs/promises";
 import path from "node:path";
+import { provinces } from "@/lib/checkout-config";
 
 async function guard() { if (!(await isAdmin())) redirect("/admin/login"); }
 async function removeStoredImage(url: string | null, collection: "products" | "categories" | "banners") {
@@ -133,6 +134,8 @@ export async function saveProduct(formData: FormData) {
   const rawSalePrice = String(formData.get("salePrice") || "");
   const salePrice = rawSalePrice ? Number(rawSalePrice) : null;
   const stockQuantity = Number(formData.get("stockQuantity") || 0);
+  const weightGrams = Number(formData.get("weightGrams") || 0);
+  const allowedPaymentMethods = [...new Set(formData.getAll("allowedPaymentMethods").map(String))];
   const sku = String(formData.get("sku") || "").trim();
   const status = String(formData.get("status") || "PUBLISHED");
   if (!sku) throw new Error("Product SKU is required.");
@@ -140,6 +143,10 @@ export async function saveProduct(formData: FormData) {
     throw new Error("Product prices must be valid non-negative amounts.");
   }
   if (!Number.isInteger(stockQuantity) || stockQuantity < 0) throw new Error("Stock quantity must be a non-negative whole number.");
+  if (!Number.isInteger(weightGrams) || weightGrams < 1) throw new Error("Shipping weight must be a positive whole number of grams.");
+  if (!allowedPaymentMethods.length || allowedPaymentMethods.some(method => !["COD", "BANK_TRANSFER"].includes(method))) {
+    throw new Error("Select at least one supported payment method for this product.");
+  }
   if (!["PUBLISHED", "DRAFT"].includes(status)) throw new Error("Unsupported product status.");
   const uploadedFiles = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
   if (uploadedFiles.length > 10) throw new Error("You can upload up to 10 product images.");
@@ -191,7 +198,7 @@ export async function saveProduct(formData: FormData) {
     const finalGallery = galleryUrls.map((url, index) => url || uploadedUrls[Number(galleryOrder[index].slice("file:".length))]);
     finalGallery.forEach((url, priority) => imageRecords.push({ url, priority }));
     const imageUrl = imageRecords[0]?.url || null;
-    const data = { name, slug: slugify(String(formData.get("slug") || name)), sku, categoryId, shortDescription: String(formData.get("shortDescription") || ""), description: String(formData.get("description") || ""), basePrice, salePrice, stockQuantity, imageUrl, attributes, status, isFeatured: formData.get("isFeatured") === "on", isDeal: formData.get("isDeal") === "on", isNewArrival: formData.get("isNewArrival") === "on" };
+    const data = { name, slug: slugify(String(formData.get("slug") || name)), sku, categoryId, shortDescription: String(formData.get("shortDescription") || ""), description: String(formData.get("description") || ""), basePrice, salePrice, stockQuantity, weightGrams, allowedPaymentMethods, imageUrl, attributes, status, isFeatured: formData.get("isFeatured") === "on", isDeal: formData.get("isDeal") === "on", isNewArrival: formData.get("isNewArrival") === "on" };
     if (id) {
       await prisma.product.update({
         where: { id },
@@ -384,4 +391,49 @@ export async function deleteCustomer(formData: FormData) {
   await prisma.customer.delete({ where: { id } });
   revalidatePath("/admin/customers");
   revalidatePath("/admin");
+}
+
+export async function saveDeliveryRate(formData: FormData) {
+  await guard();
+  const id = String(formData.get("id") || "");
+  const province = String(formData.get("province") || "");
+  const minKgRaw = String(formData.get("minWeightKg") || "");
+  const minKg = Number(minKgRaw);
+  const maxKgRaw = String(formData.get("maxWeightKg") || "");
+  const amountRaw = String(formData.get("amount") || "");
+  const amount = Number(amountRaw);
+  const minWeightGrams = Math.round(minKg * 1000);
+  const maxWeightGrams = maxKgRaw ? Math.round(Number(maxKgRaw) * 1000) : null;
+
+  if (!provinces.some(([code]) => code === province)) throw new Error("Choose a supported province.");
+  if (!minKgRaw.trim() || !Number.isFinite(minKg) || minKg < 0 || Math.abs(minKg * 1000 - minWeightGrams) > 0.000001) {
+    throw new Error("Minimum weight must be a non-negative value with up to 3 decimal places.");
+  }
+  if (maxKgRaw && (!Number.isFinite(Number(maxKgRaw)) || maxWeightGrams === null || Math.abs(Number(maxKgRaw) * 1000 - maxWeightGrams) > 0.000001 || maxWeightGrams <= minWeightGrams)) {
+    throw new Error("Maximum weight must be greater than the minimum weight.");
+  }
+  if (!amountRaw.trim() || !Number.isFinite(amount) || amount < 0) throw new Error("Delivery fee must be a non-negative amount.");
+
+  const existingRates = await prisma.deliveryRate.findMany({ where: { province, ...(id ? { id: { not: id } } : {}) } });
+  const overlaps = existingRates.some(rate =>
+    (maxWeightGrams === null || rate.minWeightGrams < maxWeightGrams) &&
+    (rate.maxWeightGrams === null || minWeightGrams < rate.maxWeightGrams),
+  );
+  if (overlaps) throw new Error("This weight band overlaps an existing rate for the selected province.");
+
+  const data = { province, minWeightGrams, maxWeightGrams, amount };
+  if (id) await prisma.deliveryRate.update({ where: { id }, data });
+  else await prisma.deliveryRate.create({ data });
+  revalidatePath("/admin/shipping");
+  revalidatePath("/checkout");
+  redirect("/admin/shipping");
+}
+
+export async function deleteDeliveryRate(formData: FormData) {
+  await guard();
+  const id = String(formData.get("id") || "");
+  if (!id) throw new Error("Delivery rate ID is required.");
+  await prisma.deliveryRate.delete({ where: { id } });
+  revalidatePath("/admin/shipping");
+  revalidatePath("/checkout");
 }
